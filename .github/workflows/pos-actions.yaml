@@ -1,0 +1,37 @@
+# GitHub Action Workflow File for Rect App Deployment on Sharred Hosting with cPanel
+
+on:
+  pull_request:
+    types:
+      - closed
+
+name: 🚀 Deploy website on Shared Hosting 🚀
+
+jobs:
+  web-deploy:
+    if: github.event.pull_request.merged == true && contains(github.event.pull_request.title, 'codingcad-deploy')
+    name: 🌍 Deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: 🚚 Get latest code
+        uses: actions/checkout@v4
+
+      - name: ⚙️ Use Node.js 20
+        uses: actions/setup-node@v2
+        with:
+          node-version: "20"
+
+      - name: ⬇️ Install Dependencies
+        run: npm install
+
+      - name: 🔨 Build Project
+        run: npm run build
+
+      - name: 📂 Sync files
+        uses: SamKirkland/FTP-Deploy-Action@4.1.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./dist/
+          exclude: pos-landing.projects-codingcad.store/.htaccess

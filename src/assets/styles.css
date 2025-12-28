@@ -1,0 +1,40 @@
+@media (max-width: 375px) {
+    .loginbtn {
+        margin-left:8rem;
+        padding-right: 10px;
+
+    }
+    .bannerbg{
+        height: 40.5rem;
+
+    }
+    .btn{
+
+    }
+}
+
+
+@media (max-width: 320px) {
+    .loginbtn {
+        margin-left:7rem;
+
+
+    }
+    .bannerbg{
+        height:40.5rem;
+
+    }
+    .startbtn{
+        width: 120%;
+        padding: 10px 0 10px 0;
+        white-space: nowrap;
+
+    }
+    .Purchasebtn{
+        width: 120%;
+        padding: 10px 0 10px 0;
+        white-space: nowrap;
+
+    }
+
+}
